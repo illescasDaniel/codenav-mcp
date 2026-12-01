@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.1]
+
+- The README carries the `mcp-name` line the MCP Registry uses to verify ownership of the PyPI package, and `server.json` lists this version. No code changes.
+
 ## [2.0.0]
 
 - Protocol implementation lookup also scans top-level `test/` and `tests/` outside the source root by default. Set `CODENAV_MCP_EXTRA_SOURCE_ROOTS=none` to scan only the source root.

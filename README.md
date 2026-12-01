@@ -1,5 +1,7 @@
 # codenav-mcp
 
+<!-- mcp-name: io.github.illescasDaniel/codenav-mcp -->
+
 [![PyPI](https://img.shields.io/pypi/v/codenav-mcp)](https://pypi.org/project/codenav-mcp/)
 [![Python](https://img.shields.io/pypi/pyversions/codenav-mcp)](https://pypi.org/project/codenav-mcp/)
 [![CI](https://github.com/illescasDaniel/codenav-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/illescasDaniel/codenav-mcp/actions/workflows/ci.yml)
