@@ -686,6 +686,21 @@ def _import_insertion(edits: list[TextEdit]) -> tuple[str, list[str | tuple[str,
 	return match.group(1), [match.group(2)], False
 
 
+def _choice_matches(actions: list[dict[str, Any]], choice_text: str) -> list[dict[str, Any]]:
+	"""Quick fixes that a text `choice` names: a dotted module prefix first (`pathlib` picks `import pathlib.Path`
+	and not a vendored copy under `jedi.third_party...`), then any title that contains the text."""
+	needle = choice_text.lower()
+	titles = [(action, str(action.get("title", "")).lower()) for action in actions]
+	prefixed = [
+		action
+		for action, title in titles
+		if (target := title.removeprefix("import ")) == needle or target.startswith(needle + ".")
+	]
+	if prefixed:
+		return prefixed
+	return [action for action, title in titles if needle in title]
+
+
 async def fix(
 	file_path: str,
 	line: int | None = None,
@@ -764,7 +779,7 @@ async def fix(
 					index = int(choice_text) - 1
 					usable = options[index : index + 1] if index >= 0 else []
 				else:
-					usable = [a for a in options if choice_text.lower() in str(a.get("title", "")).lower()]
+					usable = _choice_matches(options, choice_text)
 				if not usable and options:
 					available_choices.extend(f"{i}. {a.get('title')}" for i, a in enumerate(options, 1))
 			if actions and not usable and not allow_suppress and all(_is_suppression(a) for a in actions):

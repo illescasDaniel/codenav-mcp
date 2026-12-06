@@ -100,7 +100,7 @@ def test_rc_039_scrub_drops_the_bare_workspace_root_and_library_install_paths(tm
 def test_rc_039_diagnostics_output_has_no_absolute_paths(tmp_path, monkeypatch, loop):
 	project = make_workspace(tmp_path, monkeypatch, {"needs_late.py": "import late_module\n"})
 	text = _run(loop, read_tools.check(file_path="needs_late.py"))
-	assert "unresolved-import" in text
+	assert "import-not-found" in text
 	assert str(project) not in text
 	assert "/usr/lib" not in text
 

@@ -24,7 +24,7 @@ import sys
 import tempfile
 import time
 from collections import Counter
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -203,7 +203,7 @@ class Session:
 
 
 @asynccontextmanager
-async def open_session(project: Project, state_dir: Path) -> AsyncIterator[Session]:
+async def open_session(project: Project, state_dir: Path) -> AsyncGenerator[Session]:
 	cmd = server_command()
 	env = {
 		"PATH": os.environ.get("PATH", ""),

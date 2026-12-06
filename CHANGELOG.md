@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.0.2]
+
+- The type checker dependency is `ty>=1.0.0` (locked at 1.2.0). ty 1.0 renamed the `unresolved-import` diagnostic to `import-not-found` and `invalid-return-type` to `invalid-explicit-return`; both old and new names are recognised.
+- Quick-fix `choice` text matches a dotted module prefix first (`choice="pathlib"` picks `import pathlib.Path`), so vendored copies of a module under other packages no longer make the fix ambiguous. Substring matching remains the fallback.
+
 ## [2.0.1]
 
 - The README carries the `mcp-name` line the MCP Registry uses to verify ownership of the PyPI package, and `server.json` lists this version. No code changes.

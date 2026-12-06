@@ -453,6 +453,10 @@ async def _stub_twin_location(client: LspClient, loc: dict[str, Any]) -> dict[st
 
 
 _IMPORT_LINE_RE = re.compile(r"\s*(?:from\s+\S+\s+import\b|import\s+\S)")
+# ty renamed `unresolved-import` to `import-not-found` in 1.0; accept both so older ty still works.
+_UNRESOLVED_IMPORT_CODES = frozenset({"import-not-found", "unresolved-import"})
+# ty renamed `invalid-return-type` to `invalid-explicit-return` in 1.0 (the probe's rejected assignment).
+_RETURN_MISMATCH_CODES = frozenset({"invalid-explicit-return", "invalid-return-type"})
 
 
 async def _is_unresolved_import(client: LspClient, loc: dict[str, Any]) -> bool:
@@ -475,7 +479,7 @@ async def _is_unresolved_import(client: LspClient, loc: dict[str, Any]) -> bool:
 	except TOOL_ERRORS:
 		return False
 	return any(
-		item.get("code") == "unresolved-import"
+		item.get("code") in _UNRESOLVED_IMPORT_CODES
 		and int(((item.get("range") or {}).get("start") or {}).get("line", -1)) == line
 		for item in items
 	)
@@ -1289,17 +1293,17 @@ async def _protocol_matches(client: LspClient, port: ResolvedSymbol, *, include_
 				await client.change_scratch_document(probe_uri, code)
 			items = await client.pull_diagnostics(probe_uri)
 			# Verified means the probe document has *no* diagnostics at all —
-			# not just none tagged `invalid-return-type`. A candidate module
+			# not just none tagged `invalid-explicit-return`. A candidate module
 			# that fails to import (e.g. it lives outside where its own
 			# import path resolves, a common miss when SOURCE_ROOT doesn't
 			# match the project's real package layout) produces an
-			# `unresolved-import` diagnostic instead, and with only the
+			# `import-not-found` diagnostic instead (`unresolved-import` before ty 1.0), and with only the
 			# narrower check that case was silently counted as verified even
 			# though ty never actually checked the assignment.
 			if not items:
 				reason = None
 				matches.verified.append(candidate)
-			elif any(item.get("code") == "invalid-return-type" for item in items):
+			elif any(item.get("code") in _RETURN_MISMATCH_CODES for item in items):
 				reason = "method names match but ty rejects the assignment"
 				matches.rejected.append((candidate, reason))
 			else:

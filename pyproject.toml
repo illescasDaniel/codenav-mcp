@@ -1,6 +1,6 @@
 [project]
 name = "codenav-mcp"
-version = "2.0.1"
+version = "2.0.2"
 description = "Python code navigation and type-checked refactoring through MCP, powered by ty."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -22,7 +22,7 @@ classifiers = [
 authors = [{ name = "Daniel Illescas Romero", email = "contact@daniel-ir.eu" }]
 dependencies = [
 	"mcp>=2.2.0",
-	"ty>=0.0.75",
+	"ty>=1.0.0",
 	"mcp-nav-shared>=1.0,<2.0",
 	"ruff>=0.15",
 ]

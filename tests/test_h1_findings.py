@@ -82,7 +82,7 @@ def test_f2_gate_checks_files_that_subclass_through_a_package_reexport(tmp_path,
 	checked = subprocess.run(
 		[str(TY), "check", "--output-format", "concise"], cwd=root, capture_output=True, text=True, check=False
 	)
-	assert "invalid-method-override" not in checked.stdout or "NOT applied" in reply
+	assert "incompatible-method-override" not in checked.stdout or "NOT applied" in reply
 
 
 def test_f3_delete_of_a_constant_does_not_point_at_a_removed_tool(tmp_path, monkeypatch, loop):

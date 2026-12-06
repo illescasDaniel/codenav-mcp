@@ -14,7 +14,7 @@ import re
 import sys
 import tempfile
 import time
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -131,7 +131,7 @@ class Codenav:
 
 
 @asynccontextmanager
-async def codenav_session(project: Path) -> AsyncIterator[Codenav]:
+async def codenav_session(project: Path) -> AsyncGenerator[Codenav]:
 	"""Start `python -m codenav_mcp.server` (this checkout's) on `project`, with its edit state in a temp dir."""
 	with tempfile.TemporaryDirectory(prefix="cnav-diff-state-") as state_dir:
 		params = StdioServerParameters(

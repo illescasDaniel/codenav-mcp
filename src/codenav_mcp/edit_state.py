@@ -22,7 +22,7 @@ import os
 import time
 import uuid
 from collections import OrderedDict
-from collections.abc import Iterator
+from collections.abc import Generator
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -137,7 +137,7 @@ def _site_in(raw: dict[str, Any]) -> OptionalSite:
 
 
 @contextlib.contextmanager
-def _locked(directory: Path) -> Iterator[None]:
+def _locked(directory: Path) -> Generator[None]:
 	"""An exclusive lock on the workspace's state directory (best effort: without `fcntl`/`msvcrt` or a writable
 	directory the caller simply goes ahead)."""
 	try:

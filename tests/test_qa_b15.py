@@ -196,7 +196,7 @@ def test_rc_088_changed_config_file_is_reported_and_checked(project, loop):
 	_git_cmd(project, "add", "-A")
 	_git_cmd(project, "commit", "-q", "-m", "init")
 	pyproject = project / "pyproject.toml"
-	pyproject.write_text(pyproject.read_text(encoding="utf-8") + '\n[tool.ty.rules]\nunresolved-import = "error"\n')
+	pyproject.write_text(pyproject.read_text(encoding="utf-8") + '\n[tool.ty.rules]\nimport-not-found = "error"\n')
 	# when
 	text = _run(loop, read_tools.check(since="HEAD"))
 	# then
